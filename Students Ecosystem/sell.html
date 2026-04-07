@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduMarket | Pro Student Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body { background: #f8fafc; font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+        .glass { background: white; border: 1px solid #e2e8f0; border-radius: 24px; }
+        .hidden-section { display: none; }
+        .product-card { transition: 0.3s; border-radius: 24px; overflow: hidden; background: white; border: 1px solid #f1f5f9; position: relative; }
+        .product-card:hover { transform: translateY(-8px); box-shadow: 0 20px 30px rgba(0,0,0,0.08); }
+        .owner-badge { position: absolute; top: 10px; right: 10px; background: #076fd6; color: white; padding: 4px 10px; border-radius: 10px; font-size: 10px; font-weight: bold; }
+    </style>
+</head>
+<body class="pb-10">
+
+    <div id="landing-screen" class="fixed inset-0 bg-blue-600 z-[100] flex items-center justify-center p-6 text-center">
+        <div class="text-white">
+            <h1 class="text-4xl font-black mb-6">EduMarket Pro Ecosystem</h1>
+            <div class="glass p-8 text-gray-800 max-w-sm mx-auto">
+                <p class="text-sm font-bold mb-4">Enter Your Name (Login)</p>
+                <input type="text" id="currentUser" placeholder="Enter Your Name..." class="w-full p-3 rounded-xl border mb-4 text-center outline-none">
+                <button onclick="startApp()" class="w-full bg-blue-600 text-white py-3 rounded-xl font-bold hover:bg-blue-700">ENTER MARKET</button>
+            </div>
+        </div>
+    </div>
+
+    <header id="main-nav" class="bg-white/80 backdrop-blur shadow-sm p-4 sticky top-0 z-50 hidden-section">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <h1 class="text-xl font-bold text-blue-600" onclick="location.reload()">Edu<span class="text-gray-800">Market</span></h1>
+            <div class="flex items-center gap-4">
+                <span id="userDisplay" class="text-xs font-bold text-gray-500 uppercase"></span>
+                <button onclick="showSection('buy')" class="text-gray-600 font-bold px-3">Buy</button>
+                <button onclick="showSection('sell')" class="bg-blue-600 text-white px-5 py-2 rounded-xl text-sm font-bold">Sell +</button>
+            </div>
+        </div>
+    </header>
+
+    <section id="buy-section" class="max-w-7xl mx-auto py-10 px-4 hidden-section">
+        <h2 class="text-3xl font-black text-gray-800 mb-8">Recent <span class="text-blue-600">Listings</span></h2>
+        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            </div>
+    </section>
+
+    <section id="sell-section" class="max-w-6xl mx-auto py-10 px-4 hidden-section">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+            <div class="glass p-8 shadow-xl">
+                <h2 id="form-title" class="text-2xl font-black text-gray-800 mb-6 text-blue-600">List Your Item</h2>
+                <form id="sellForm" onsubmit="handleFormSubmit(event)" class="space-y-4">
+                    <input type="hidden" id="edit-id">
+                    <input type="text" id="pName" oninput="updatePreview()" placeholder="What are you selling?" class="w-full p-3 rounded-xl bg-gray-50 border outline-none" required>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <input type="number" id="pPrice" oninput="updatePreview()" placeholder="Price (₹)" class="w-full p-3 rounded-xl bg-gray-50 border outline-none" required>
+                        <input type="number" id="pStock" placeholder="Stock (e.g. 2)" class="w-full p-3 rounded-xl bg-gray-50 border outline-none" required>
+                    </div>
+
+                    <select id="pCat" onchange="updatePreview()" class="w-full p-3 rounded-xl bg-gray-50 border outline-none">
+                        <option>Gadgets</option><option>Books</option><option>Notes</option><option>Others</option>
+                    </select>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <input type="tel" id="uPhone" placeholder="WhatsApp (91...)" class="w-full p-3 rounded-xl bg-gray-50 border outline-none">
+                        <input type="email" id="uEmail" placeholder="Email" class="w-full p-3 rounded-xl bg-gray-50 border outline-none">
+                    </div>
+
+                    <input type="file" id="pImage" accept="image/*" onchange="handleImage(event)" class="text-xs">
+                    
+                    <button type="submit" id="submit-btn" class="w-full bg-blue-600 text-white py-4 rounded-xl font-black shadow-lg">POST LISTING</button>
+                </form>
+            </div>
+
+            <div class="flex flex-col items-center justify-center bg-gray-100 rounded-[32px] p-6 border-2 border-dashed border-gray-300">
+                <p class="text-xs font-black text-gray-400 mb-4 uppercase tracking-widest">Live Preview</p>
+                <div id="previewCard" class="product-card w-72 shadow-lg border-2 border-blue-200">
+                    <div class="h-44 bg-gray-200 flex items-center justify-center overflow-hidden">
+                        <img id="prevImg" src="https://via.placeholder.com/300x200?text=Product+Image" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-5">
+                        <div class="flex justify-between items-center mb-3">
+                            <h4 id="prevTitle" class="font-bold text-gray-800">Your Product</h4>
+                            <span id="prevPrice" class="text-blue-600 font-black">₹0</span>
+                        </div>
+                        <p id="prevCat" class="text-[10px] bg-blue-50 text-blue-600 px-2 py-1 rounded w-max font-bold mb-4 uppercase">Category</p>
+                        <button class="w-full bg-green-500 text-white py-2.5 rounded-xl text-xs font-bold">CONTACT SELLER</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        let currentUser = "";
+        let products = [
+            { id: 101, name: "Calculator", price: 450, stock: 1, cat: "Gadgets", owner: "Naveen", phone: "918102011736", email: "", img: "CASIO SCIENTIFIC CALCULATOR FX 82 MS (2ND EDITION).jpg" },
+            { id: 102, name: "Earbuds", price: 100, stock: 2, cat: "Gadgets", owner: "Subh", phone: "", email: "naveenchouhan096@gmail.com", img: "earbuds.webp" }
+        ];
+
+        function startApp() {
+            currentUser = document.getElementById('currentUser').value.trim();
+            if(!currentUser) return alert("Please enter your name Naveen Sir!");
+            
+            document.getElementById('landing-screen').style.display = 'none';
+            document.getElementById('main-nav').style.display = 'block';
+            document.getElementById('userDisplay').innerText = "Hi, " + currentUser;
+            showSection('buy');
+        }
+
+        function showSection(type) {
+            document.getElementById('buy-section').classList.add('hidden-section');
+            document.getElementById('sell-section').classList.add('hidden-section');
+            
+            if(type === 'buy') {
+                document.getElementById('buy-section').classList.remove('hidden-section');
+                renderProducts();
+            } else {
+                document.getElementById('sell-section').classList.remove('hidden-section');
+                resetForm();
+            }
+        }
+
+        function renderProducts() {
+            const grid = document.getElementById('product-grid');
+            grid.innerHTML = '';
+
+            // Filter out out-of-stock items
+            products = products.filter(p => p.stock > 0);
+
+            products.forEach(p => {
+                const isOwner = (p.owner === currentUser);
+                grid.innerHTML += `
+                    <div class="product-card">
+                        ${isOwner ? '<span class="owner-badge">MY AD</span>' : ''}
+                        <img src="${p.img}" class="w-full h-44 object-cover">
+                        <div class="p-5">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="font-bold text-gray-800 truncate pr-2">${p.name}</h3>
+                                <span class="text-blue-600 font-black shrink-0">₹${p.price}</span>
+                            </div>
+                            <div class="flex justify-between text-[10px] text-gray-400 font-bold uppercase mb-4">
+                                <span><i class="fas fa-box"></i> Stock: ${p.stock}</span>
+                                <span><i class="fas fa-user"></i> ${p.owner}</span>
+                            </div>
+                            
+                            <div class="flex gap-2">
+                                <button onclick="buyProduct(${p.id})" class="flex-1 bg-green-500 text-white py-2.5 rounded-xl text-xs font-bold hover:bg-green-600">BUY NOW</button>
+                                ${isOwner ? `
+                                    <button onclick="editProduct(${p.id})" class="bg-gray-100 text-gray-600 p-2.5 rounded-xl hover:bg-blue-100 hover:text-blue-600"><i class="fas fa-edit"></i></button>
+                                    <button onclick="deleteProduct(${p.id})" class="bg-red-50 text-red-500 p-2.5 rounded-xl hover:bg-red-500 hover:text-white"><i class="fas fa-trash"></i></button>
+                                ` : ''}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        // --- PREVIEW LOGIC ---
+        function updatePreview() {
+            document.getElementById('prevTitle').innerText = document.getElementById('pName').value || "Your Product";
+            document.getElementById('prevPrice').innerText = "₹" + (document.getElementById('pPrice').value || "0");
+            document.getElementById('prevCat').innerText = document.getElementById('pCat').value;
+        }
+
+        function handleImage(e) {
+            const reader = new FileReader();
+            reader.onload = () => document.getElementById('prevImg').src = reader.result;
+            reader.readAsDataURL(e.target.files[0]);
+        }
+
+        // --- CRUD LOGIC ---
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            const editId = document.getElementById('edit-id').value;
+            
+            const prodData = {
+                id: editId ? parseInt(editId) : Date.now(),
+                name: document.getElementById('pName').value,
+                price: document.getElementById('pPrice').value,
+                stock: parseInt(document.getElementById('pStock').value),
+                cat: document.getElementById('pCat').value,
+                owner: currentUser,
+                phone: document.getElementById('uPhone').value,
+                email: document.getElementById('uEmail').value,
+                img: document.getElementById('prevImg').src
+            };
+
+            if(editId) {
+                const idx = products.findIndex(p => p.id === parseInt(editId));
+                products[idx] = prodData;
+            } else {
+                products.push(prodData);
+            }
+
+            showSection('buy');
+        }
+
+        function buyProduct(id) {
+            const p = products.find(prod => prod.id === id);
+            if(p.owner === currentUser) return alert("Naveen Sir, ye aapka apna hi product hai!");
+            
+            // Deduct Stock
+            p.stock--;
+            alert(`Purchase Successful! ${p.stock} remaining. Contacting seller...`);
+            
+            if(p.phone) window.open(`https://wa.me/${p.phone}?text=I want to buy ${p.name}`);
+            else if(p.email) window.location.href = `mailto:${p.email}`;
+            
+            renderProducts(); // Refresh to check auto-delete
+        }
+
+        function editProduct(id) {
+            const p = products.find(prod => prod.id === id);
+            showSection('sell');
+            document.getElementById('edit-id').value = p.id;
+            document.getElementById('pName').value = p.name;
+            document.getElementById('pPrice').value = p.price;
+            document.getElementById('pStock').value = p.stock;
+            document.getElementById('pCat').value = p.cat;
+            document.getElementById('uPhone').value = p.phone;
+            document.getElementById('uEmail').value = p.email;
+            document.getElementById('prevImg').src = p.img;
+            document.getElementById('submit-btn').innerText = "UPDATE AD";
+            updatePreview();
+        }
+
+        function deleteProduct(id) {
+            if(confirm("Are you sure?")) {
+                products = products.filter(p => p.id !== id);
+                renderProducts();
+            }
+        }
+
+        function resetForm() {
+            document.getElementById('sellForm').reset();
+            document.getElementById('edit-id').value = '';
+            document.getElementById('prevImg').src = "https://via.placeholder.com/300x200?text=Product+Image";
+            document.getElementById('submit-btn').innerText = "POST LISTING";
+            updatePreview();
+        }
+    </script>
+</body>
+</html>

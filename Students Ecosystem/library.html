@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Library Section</title>
+    <style>
+        /* Modern Design Styling */
+        .library-section {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 30px;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .library-section h2 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .library-section p {
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        .explore-btn {
+            background: linear-gradient(135deg, #6e8efb, #a777e3);
+            color: white;
+            padding: 14px 35px;
+            border: none;
+            border-radius: 30px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(110, 142, 251, 0.4);
+        }
+
+        .explore-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(110, 142, 251, 0.6);
+        }
+
+        .explore-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Iframe Container */
+        #libraryContainer {
+            display: none;
+            margin-top: 30px;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        #libFrame {
+            width: 100%;
+            height: 700px;
+            border: none;
+            border-radius: 15px;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Loading Spinner */
+        .loader {
+            display: none;
+            margin: 20px auto;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #6e8efb;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="library-section">
+        <h2>📚 Universal Digital Library</h2>
+        <p>Explore millions of free books, notes, and resources directly from our portal.</p>
+        
+        <button id="loadLibraryBtn" class="explore-btn">
+            Click to Open Library
+        </button>
+
+        <div id="loader" class="loader"></div>
+
+        <div id="libraryContainer">
+            <iframe 
+                id="libFrame"
+                src="" 
+                allowfullscreen>
+            </iframe>
+        </div>
+    </section>
+
+    <script>
+        document.getElementById('loadLibraryBtn').addEventListener('click', function() {
+            const container = document.getElementById('libraryContainer');
+            const iframe = document.getElementById('libFrame');
+            const loader = document.getElementById('loader');
+            const btn = this;
+
+            // Show loader and hide button
+            loader.style.display = "block";
+            btn.style.display = "none";
+
+            // Set source
+            iframe.src = "https://archive.org/embed/universallibrary";
+
+            // When iframe is finished loading
+            iframe.onload = function() {
+                loader.style.display = "none";
+                container.style.display = "block";
+            };
+        });
+    </script>
+
+</body>
+</html>

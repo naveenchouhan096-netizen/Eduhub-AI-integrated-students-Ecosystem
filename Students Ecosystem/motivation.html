@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edu Hub | Motivational Stories</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body { background: #f3f4f6; font-family: 'Inter', sans-serif; overflow-x: hidden; }
+        
+        .custom-header {
+            height: 75px;
+            background: white;
+            display: flex;
+            align-items: center;
+            padding: 0 24px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .search-container { flex-grow: 1; max-width: 600px; margin: 0 30px; }
+
+        /* Fixed Masonry Grid */
+        .story-grid {
+            column-count: 2;
+            column-gap: 20px;
+            padding: 20px;
+        }
+        @media (min-width: 768px) { .story-grid { column-count: 3; } }
+        @media (min-width: 1024px) { .story-grid { column-count: 4; } }
+
+        .story-item {
+            break-inside: avoid;
+            margin-bottom: 20px;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            border: 1px solid rgba(0,0,0,0.05);
+            display: block;
+        }
+
+        .story-item:hover { transform: scale(1.03); box-shadow: 0 15px 30px rgba(0,0,0,0.1); }
+        .story-item img { width: 100%; display: block; height: auto; border-radius: 20px; }
+
+        /* Overlay for Fullscreen */
+        #overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.9);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            cursor: pointer;
+        }
+        #overlay img { max-width: 90%; max-height: 90%; border-radius: 15px; border: 3px solid white; }
+    </style>
+</head>
+<body>
+
+    <div class="custom-header">
+        <div class="flex items-center gap-3 cursor-pointer" onclick="location.reload()">
+            <div class="bg-blue-600 text-white p-2.5 rounded-xl">
+                <i class="fas fa-rocket"></i>
+            </div>
+            <span class="font-bold text-2xl text-gray-800 tracking-tight">Edu<span class="text-blue-600">Hub</span></span>
+        </div>
+
+        <div class="search-container">
+            <div class="relative">
+                <i class="fas fa-search absolute left-5 top-3.5 text-gray-400"></i>
+                <input type="text" id="storySearch" placeholder="Search life stories (e.g. Success, UPSC)..." 
+                    class="w-full bg-gray-100 border-none rounded-full py-3.5 pl-14 pr-6 focus:ring-2 focus:ring-blue-500 outline-none text-gray-700">
+            </div>
+        </div>
+
+        <button onclick="window.history.back()" class="text-gray-500 hover:text-blue-600 font-bold transition flex items-center gap-2">
+            <i class="fas fa-chevron-left"></i> Back
+        </button>
+    </div>
+
+    <div class="max-w-7xl mx-auto mt-8">
+        <div class="flex items-center justify-between px-6 mb-4">
+            <h2 class="text-3xl font-black text-gray-800 tracking-tight">Featured <span class="text-blue-600">Stories</span></h2>
+        </div>
+        
+        <div class="story-grid" id="gallery">
+            <div class="story-item" onclick="openImage(this)"><img src="https://i.pinimg.com/736x/9e/00/5e/9e005ecc97fd8b47614537fac65469af.jpg"></div>
+            <div class="story-item" onclick="openImage(this)"><img src="https://i.pinimg.com/736x/8e/8d/74/8e8d74ea6369cd88da02fe0984ceeaf5.jpg"></div>
+            <div class="story-item" onclick="openImage(this)"><img src="https://i.pinimg.com/736x/f8/22/be/f822be662b6a225f7ee369bba4485f02.jpg"></div>
+            <div class="story-item" onclick="openImage(this)"><img src="https://i.pinimg.com/736x/4d/91/e7/4d91e704a03fdcf2c3b0e90a3cb36669.jpg"></div>
+            <div class="story-item" onclick="openImage(this)"><img src="https://cms.patrika.com/wp-content/uploads/2019/04/06/motivational_story_of_rukmani_riar.jpg"></div>
+            <div class="story-item" onclick="openImage(this)"><img src="https://images.timesnowhindi.com/photo/msid-115891423/115891423.jpg"></div>
+            <div class="story-item" onclick="openImage(this)"><img src="https://i.pinimg.com/736x/1a/65/a4/1a65a490789ea312b963c7f5e1907425.jpg"></div>
+            <div class="story-item" onclick="openImage(this)"><img src="https://i.pinimg.com/736x/7f/9e/2a/7f9e2a572792f0a9863871a182da87bd.jpg"></div>
+            <div class="story-item" onclick="openImage(this)"><img src="https://i.pinimg.com/236x/6d/a9/7b/6da97b06d5d8eab501be0391b8c7eddd.jpg"></div>
+            <div class="story-item" onclick="openImage(this)"><img src="https://i.pinimg.com/236x/4c/a8/1d/4ca81d7841321c83934cf24d81f64eb5.jpg"></div>
+        </div>
+    </div>
+
+    <div id="overlay" onclick="closeImage()">
+        <img id="overlayImg" src="">
+    </div>
+
+    <script>
+        // Image click functions
+        function openImage(element) {
+            const imgSrc = element.querySelector('img').src;
+            document.getElementById('overlayImg').src = imgSrc;
+            document.getElementById('overlay').style.display = 'flex';
+        }
+
+        function closeImage() {
+            document.getElementById('overlay').style.display = 'none';
+        }
+
+        // Simple search filter
+        document.getElementById('storySearch').addEventListener('keyup', function() {
+            let filter = this.value.toLowerCase();
+            let items = document.querySelectorAll('.story-item');
+            
+            items.forEach(item => {
+                let altText = item.querySelector('img').alt || "";
+                if (altText.toLowerCase().includes(filter)) {
+                    item.style.display = "";
+                } else {
+                    item.style.display = "none";
+                }
+            });
+        });
+    </script>
+</body>
+</html>

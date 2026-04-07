@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Manager | Edu Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body { background: #dbe9ee; font-family: 'Inter', sans-serif; }
+        .glass { background: rgba(255, 255, 255, 0.5); backdrop-filter: blur(15px); border: 1px solid rgba(255, 255, 255, 0.3); }
+        .task-card { transition: all 0.3s ease; }
+        .task-card:hover { transform: scale(1.02); }
+    </style>
+</head>
+<body class="p-6">
+
+    <div class="max-w-md mx-auto">
+        <div class="text-center mb-8">
+            <h1 class="text-3xl font-extrabold text-gray-800">Task <span class="text-pink-600">Manager</span></h1>
+            <p class="text-gray-500 text-sm">Set your schedule & get reminders</p>
+        </div>
+
+        <div class="glass p-6 rounded-[30px] shadow-xl mb-8">
+            <div class="space-y-4">
+                <input type="text" id="taskName" placeholder="What's your task? (e.g. Dance Class)" 
+                    class="w-full bg-white/50 border-none rounded-2xl px-5 py-3.5 outline-none focus:ring-2 focus:ring-pink-400 shadow-sm">
+                
+                <div class="flex gap-3">
+                    <input type="time" id="taskTime" 
+                        class="flex-1 bg-white/50 border-none rounded-2xl px-5 py-3.5 outline-none focus:ring-2 focus:ring-pink-400 shadow-sm">
+                    <button onclick="addTask()" class="bg-[#db5c89] text-white px-6 rounded-2xl font-bold hover:bg-[#c44d78] transition shadow-lg">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </div>
+                <p class="text-[10px] text-gray-400 text-center">*Please allow notifications to get reminders</p>
+            </div>
+        </div>
+
+        <div id="taskList" class="space-y-4">
+            </div>
+    </div>
+
+    <script>
+        // Request Notification Permission on Load
+        if (Notification.permission !== "granted") {
+            Notification.requestPermission();
+        }
+
+        let tasks = [];
+
+        function addTask() {
+            const name = document.getElementById('taskName').value;
+            const time = document.getElementById('taskTime').value;
+
+            if (!name || !time) {
+                alert("Please fill both Task and Time!");
+                return;
+            }
+
+            const task = {
+                id: Date.now(),
+                name: name,
+                time: time,
+                reminded: false
+            };
+
+            tasks.push(task);
+            renderTasks();
+            
+            // Clear inputs
+            document.getElementById('taskName').value = '';
+            document.getElementById('taskTime').value = '';
+        }
+
+        function renderTasks() {
+            const list = document.getElementById('taskList');
+            list.innerHTML = '';
+
+            tasks.forEach(task => {
+                list.innerHTML += `
+                    <div class="glass p-5 rounded-2xl flex justify-between items-center task-card border-l-4 border-pink-500">
+                        <div>
+                            <h3 class="font-bold text-gray-800">${task.name}</h3>
+                            <p class="text-xs text-gray-500"><i class="far fa-clock mr-1"></i> ${task.time}</p>
+                        </div>
+                        <button onclick="deleteTask(${task.id})" class="text-gray-300 hover:text-red-500 transition">
+                            <i class="fas fa-trash-alt"></i>
+                        </button>
+                    </div>
+                `;
+            });
+        }
+
+        function deleteTask(id) {
+            tasks = tasks.filter(t => t.id !== id);
+            renderTasks();
+        }
+
+        // Reminder Engine: Runs every 10 seconds to check time
+        setInterval(() => {
+            const now = new Date();
+            const currentTime = now.getHours().toString().padStart(2, '0') + ":" + 
+                              now.getMinutes().toString().padStart(2, '0');
+
+            tasks.forEach(task => {
+                if (task.time === currentTime && !task.reminded) {
+                    sendNotification(task.name);
+                    task.reminded = true; // Mark as reminded so it doesn't repeat every second
+                }
+            });
+        }, 10000);
+
+        function sendNotification(taskName) {
+            if (Notification.permission === "granted") {
+                new Notification("Edu Hub Reminder!", {
+                    body: `Naveen Sir, it's time for: ${taskName}`,
+                    icon: "https://cdn-icons-png.flaticon.com/512/2693/2693507.png"
+                });
+                
+                // Also show a browser alert as backup
+                alert("⏰ REMINDER: " + taskName);
+            } else {
+                alert("⏰ REMINDER: " + taskName);
+            }
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Ecosystem Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            background: #dbe9ee;
+            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+            color: #060606;
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 1.5rem;
+        }
+        .nav-link:hover { color: #db5c89; transition: 0.3s; }
+        
+        .tilted-text {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.2rem;
+            transform: skewY(-2deg);
+            color: #091413;
+            display: inline-block;
+            margin-right: 30px;
+        }
+
+        /* Dropdown Logic */
+        .dropdown-menu {
+            display: none;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+        }
+        .group:hover .dropdown-menu {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom Scrollbar for Dropdown if needed */
+        .dropdown-menu::-webkit-scrollbar {
+            width: 4px;
+        }
+        .dropdown-menu::-webkit-scrollbar-thumb {
+            background: #db5c89;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-6">
+
+    <div class="max-w-[1400px] mx-auto">
+        
+        <nav class="glass mb-8 px-8 py-4 flex items-center justify-between shadow-xl">
+            <div class="flex items-center gap-8">
+                
+                <div class="tilted-text">Students Ecosystem</div>
+
+                <div class="hidden md:flex items-center bg-white/30 rounded-full px-4 py-1.5 gap-3 border border-white/40">
+                    <span class="text-sm font-semibold opacity-60">Search</span>
+                    <div class="h-8 w-8 bg-[#db5c89] rounded-full flex items-center justify-center cursor-pointer text-white shadow-lg">
+                        <i class="fas fa-search text-xs"></i>
+                    </div>
+                </div>
+
+                <div class="hidden lg:flex items-center gap-8 font-semibold text-[15px]">
+                    <a href="#" class="nav-link flex items-center gap-1">Explore <i class="fas fa-chevron-down text-[10px]"></i></a>
+                    <a href="about.html" class="nav-link flex items-center gap-1">About Us <i class="fas fa-chevron-down text-[10px]"></i></a>
+                    
+                    <div class="relative group">
+                        <a href="#" class="nav-link flex items-center gap-1 py-2">
+                            Resources <i class="fas fa-chevron-down text-[10px] group-hover:rotate-180 transition-transform"></i>
+                        </a>
+                        
+                        <div class="dropdown-menu absolute left-0 mt-1 w-72 bg-white/95 backdrop-blur-xl rounded-2xl shadow-2xl border border-white/20 p-2 z-[100]">
+                            <ul class="space-y-1">
+                                <li><a href="#" class="flex items-center gap-3 px-4 py-2.5 hover:bg-pink-50 rounded-xl transition text-gray-700 hover:text-[#db5c89]"><i class="fas fa-robot w-5 text-blue-500"></i> 1. AI Personal Tutor</a></li>
+                                <li><a href="library.html" class="flex items-center gap-3 px-4 py-2.5 hover:bg-pink-50 rounded-xl transition text-gray-700 hover:text-[#db5c89]"><i class="fas fa-book-open w-5 text-indigo-500"></i> 2. Universal Library</a></li>
+                                <li><a href="study.html" class="flex items-center gap-3 px-4 py-2.5 hover:bg-pink-50 rounded-xl transition text-gray-700 hover:text-[#db5c89]"><i class="fas fa-users w-5 text-green-500"></i> 3. Study Rooms (All Country)</a></li>
+                                <li><a href="#" class="flex items-center gap-3 px-4 py-2.5 hover:bg-pink-50 rounded-xl transition text-gray-700 hover:text-[#db5c89]"><i class="fas fa-map-signs w-5 text-orange-500"></i> 4. Smart Skill Roadmap</a></li>
+                                <li><a href="wellness.html" class="flex items-center gap-3 px-4 py-2.5 hover:bg-pink-50 rounded-xl transition text-gray-700 hover:text-[#db5c89]"><i class="fas fa-spa w-5 text-teal-500"></i> 5. Wellness & Meditation</a></li>
+                                <li><a href="task.html" class="flex items-center gap-3 px-4 py-2.5 hover:bg-pink-50 rounded-xl transition text-gray-700 hover:text-[#db5c89]"><i class="fas fa-list-check w-5 text-red-400"></i> 6. Task Scheduler</a></li>
+                                <li><a href="motivation.html" class="flex items-center gap-3 px-4 py-2.5 hover:bg-pink-50 rounded-xl transition text-gray-700 hover:text-[#db5c89]"><i class="fas fa-lightbulb w-5 text-yellow-500"></i> 7. Motivation Room (Club)</a></li>
+                                <li><a href="sell.html" class="flex items-center gap-3 px-4 py-2.5 hover:bg-pink-50 rounded-xl transition text-gray-700 hover:text-[#db5c89]"><i class="fas fa-shopping-cart w-5 text-purple-500"></i> 8. Sell Gadgets/Books</a></li>
+                                <li><a href="career.html" class="flex items-center gap-3 px-4 py-2.5 hover:bg-pink-50 rounded-xl transition text-gray-700 hover:text-[#db5c89]"><i class="fas fa-briefcase w-5 text-cyan-600"></i> 9. Career Planning</a></li>
+                                <li><a href="#" class="flex items-center gap-3 px-4 py-2.5 hover:bg-pink-50 rounded-xl transition text-gray-700 hover:text-[#db5c89]"><i class="fas fa-clock w-5 text-blue-600"></i> 10. Proper Time Management</a></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <a href="#" class="nav-link flex items-center gap-1">Notice <i class="fas fa-chevron-down text-[10px]"></i></a>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-5">
+                <button class="font-bold text-sm hover:text-[#db5c89] transition">Sign up</button>
+                <button class="bg-white px-8 py-2.5 rounded-full font-bold shadow-md hover:bg-black hover:text-white border border-white/20 transition-all duration-300">
+                    Log in
+                </button>
+            </div>
+        </nav>
+        
+    </div>
+
+</body>
+</html>

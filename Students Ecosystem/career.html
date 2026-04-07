@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Navigator | Student Success</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background: #eceeea; }
+        .hero-gradient { background: radial-gradient(circle at 50% 50%, #eff6ff 0%, #b8bb81 100%); }
+        .glass-card { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(12px); border: 1px solid rgba(226, 232, 240, 0.8); transition: 0.3s; }
+        .glass-card:hover { transform: translateY(-5px); border-color: #3b82f6; }
+        .floating-image { filter: drop-shadow(0 20px 30px rgba(186, 214, 153, 0.2)); animation: float 4s ease-in-out infinite; }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+    </style>
+</head>
+<body>
+
+    <nav class="p-6 flex justify-between items-center max-w-7xl mx-auto">
+        <h1 class="text-2xl font-black text-blue-600">Edu<span class="text-gray-800">Career</span></h1>
+        <div class="hidden md:flex gap-8 font-bold text-gray-600 text-sm">
+            <a href="#" class="hover:text-blue-600">Roadmaps</a>
+            <a href="#" class="hover:text-blue-600">Mentorship</a>
+            <a href="#" class="hover:text-blue-600">Resources</a>
+        </div>
+        <button class="bg-gray-900 text-white px-6 py-2.5 rounded-full font-bold text-sm shadow-lg">Join Community</button>
+    </nav>
+
+    <section class="hero-gradient pt-10 pb-20 px-4">
+        <div class="max-w-4xl mx-auto text-center">
+            <span class="bg-blue-100 text-blue-700 px-4 py-1.5 rounded-full text-xs font-black uppercase tracking-widest">Personalized Mentorship</span>
+            <h2 class="text-5xl md:text-6xl font-black text-gray-900 mt-6 leading-tight">Plan Your Future with <br><span class="text-blue-600 text-6xl">Confidence</span></h2>
+            <p class="text-gray-500 mt-6 text-lg max-w-2xl mx-auto font-medium">Your Brother, students can now explore roadmap advantages, disadvantages, and get expert solutions to their career hurdles.</p>
+        </div>
+
+        <div class="flex justify-center mt-12 mb-20">
+            <div class="relative w-full max-w-xl">
+                <img src="https://www.mygreatlearning.com/blog/wp-content/uploads/2020/02/career-guidance.jpg" alt="Career Planning" class="w-full h-auto floating-image rounded-[40px]">
+                
+                <div class="absolute -top-5 -left-10 glass-card p-4 rounded-2xl shadow-xl hidden md:block">
+                    <div class="flex items-center gap-3">
+                        <i class="fas fa-check-circle text-green-500 text-xl"></i>
+                        <div><p class="text-xs font-bold text-gray-800">Clear Roadmaps</p><p class="text-[10px] text-gray-400">Step-by-step guides</p></div>
+                    </div>
+                </div>
+                <div class="absolute -bottom-5 -right-10 glass-card p-4 rounded-2xl shadow-xl hidden md:block">
+                    <div class="flex items-center gap-3">
+                        <i class="fas fa-shield-alt text-blue-500 text-xl"></i>
+                        <div><p class="text-xs font-bold text-gray-800">Risk Analysis</p><p class="text-[10px] text-gray-400">Pros & Cons of every field</p></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main class="max-w-7xl mx-auto px-4 -mt-16">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="md:col-span-1 glass-card p-8 rounded-[32px] shadow-2xl bg-white h-fit sticky top-24">
+                <h3 class="text-xl font-black text-gray-800 mb-2">Share Your Problem</h3>
+                <p class="text-xs text-gray-400 mb-6">Ask Your Brother anything about your career path.</p>
+                
+                <form id="problemForm" onsubmit="alert('Sent Successfully!'); return false;" class="space-y-4">
+                    <input type="text" placeholder="Full Name" class="w-full p-4 rounded-2xl bg-gray-50 border-none outline-none text-sm font-medium" required>
+                    <select class="w-full p-4 rounded-2xl bg-gray-50 border-none outline-none text-sm font-medium">
+                        <option>Web Development</option>
+                        <option>Competitive Programming</option>
+                        <option>Civil Services (UPSC)</option>
+                        <option>BCA,PCS</option>
+                        <option>Higher Studies (M.Tech/MBA)</option>
+                        <option>Others</option>
+                    </select>
+                    <textarea rows="4" placeholder="Describe your doubt or goal..." class="w-full p-4 rounded-2xl bg-gray-50 border-none outline-none text-sm font-medium" required></textarea>
+                    <button class="w-full bg-blue-600 text-white py-4 rounded-2xl font-black hover:bg-blue-700 transition shadow-lg shadow-blue-200">SEND REQUEST</button>
+                </form>
+            </div>
+
+            <div class="md:col-span-2 space-y-8">
+                <div class="glass-card p-10 rounded-[32px]">
+                    <div class="flex items-center gap-4 mb-8">
+                        <div class="bg-blue-600 h-10 w-2 rounded-full"></div>
+                        <h3 class="text-2xl font-black text-gray-800">Why Planning Matters?</h3>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div class="p-6 rounded-3xl bg-green-50 border border-green-100">
+                            <h4 class="font-black text-green-700 mb-4 flex items-center gap-2">
+                                <i class="fas fa-plus-circle"></i> ADVANTAGES
+                            </h4>
+                            <ul class="space-y-3 text-sm text-green-800 font-medium opacity-80">
+                                <li>• Focused preparation strategy</li>
+                                <li>• Early exposure to industry tools</li>
+                                <li>• Better work-life balance planning</li>
+                                <li>• High ROI on education</li>
+                            </ul>
+                        </div>
+                        <div class="p-6 rounded-3xl bg-red-50 border border-red-100">
+                            <h4 class="font-black text-red-700 mb-4 flex items-center gap-2">
+                                <i class="fas fa-minus-circle"></i> DISADVANTAGES
+                            </h4>
+                            <ul class="space-y-3 text-sm text-red-800 font-medium opacity-80">
+                                <li>• High initial competition</li>
+                                <li>• Rapidly changing technology</li>
+                                <li>• High mental pressure in early stages</li>
+                                <li>• Potential for burnout</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div class="glass-card p-8 rounded-[32px] bg-gray-900 text-white">
+                        <i class="fas fa-graduation-cap text-3xl text-blue-400 mb-6"></i>
+                        <h4 class="text-xl font-bold mb-2">Roadmap Library</h4>
+                        <p class="text-gray-400 text-sm mb-6">Get step-by-step guides for different engineering branches.</p>
+                        <button class="text-blue-400 font-black text-xs uppercase tracking-widest">Explore Files <i class="fas fa-arrow-right ml-1"></i></button>
+                    </div>
+                    <div class="glass-card p-8 rounded-[32px] bg-blue-600 text-white">
+                        <i class="fas fa-comments text-3xl text-blue-200 mb-6"></i>
+                        <h4 class="text-xl font-bold mb-2">Q&A Archive</h4>
+                        <p class="text-blue-100 text-sm mb-6">Read solutions to common problems shared by your peers.</p>
+                        <button class="text-white font-black text-xs uppercase tracking-widest underline underline-offset-4">Read More</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+   
+</body>
+</html>
